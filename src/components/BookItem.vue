@@ -41,7 +41,6 @@ function handleDelete() {
 </script>
 
 <style scoped>
-/* Estilos de la tarjeta */
 .card {
   background-color: #ffc9c9;
   border-radius: 12px;
@@ -78,7 +77,6 @@ function handleDelete() {
   margin: 5px 0;
 }
 
-/* --- ESTILOS DE LOS BOTONES --- */
 .actions {
   display: flex;
   justify-content: center;
@@ -98,7 +96,6 @@ function handleDelete() {
   justify-content: center;
 }
 
-/* Colores específicos para cada acción */
 .btn-cart { color: #2e7d32; } /* Verde */
 .btn-cart:hover { background-color: #e8f5e9; }
 
@@ -108,7 +105,6 @@ function handleDelete() {
 .btn-delete { color: #c62828; } /* Rojo */
 .btn-delete:hover { background-color: #ffebee; }
 
-/* Ajuste para iconos de Google Material */
 .material-icons {
   font-size: 24px;
 }

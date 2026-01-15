@@ -29,7 +29,6 @@ onMounted(() => {
 });
 
 function confirmDelete(book) {
-  // Usamos confirm() nativo de JS
   const message = `¿Seguro que quieres eliminar el libro?\nID: ${book.id}\nMódulo: ${book.idModule || book.moduleCode}`;
   
   if (confirm(message)) {

@@ -20,7 +20,6 @@ import AppMessages from './components/AppMessages.vue';
 </script>
 
 <style>
-/* Estilos globales traídos de tu style.css */
 body {
   font-family: "Poppins", Arial, Helvetica, sans-serif;
   background-color: #fff;

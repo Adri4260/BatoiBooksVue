@@ -17,7 +17,6 @@ const messageStore = useMessageStore();
 </script>
 
 <style scoped>
-/* Estilos para mensajes */
 #messages {
   margin: 20px auto;
   max-width: 600px;

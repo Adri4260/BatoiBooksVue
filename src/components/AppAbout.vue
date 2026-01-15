@@ -27,7 +27,7 @@
 </template>
 
 <script setup>
-// Este componente es estático, no necesita lógica por ahora
+
 </script>
 
 <style scoped>
@@ -37,9 +37,8 @@
   padding: 20px;
 }
 
-/* Reutilizamos el estilo de 'card' pero lo adaptamos para que sea más ancho */
 .about-card {
-  background-color: #fff; /* O el color crema/rosa de tus estilos si prefieres */
+  background-color: #fff;
   border: 1px solid #ddd;
   border-radius: 12px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -54,7 +53,7 @@ h2 {
 }
 
 h3 {
-  color: #42b983; /* Verde Vue */
+  color: #42b983;
   margin-top: 20px;
   margin-bottom: 10px;
 }
@@ -68,7 +67,7 @@ p {
   list-style: none;
   padding: 0;
   text-align: left;
-  display: inline-block; /* Para centrar la lista pero alinear texto a la izquierda */
+  display: inline-block;
 }
 
 .tech-list li {

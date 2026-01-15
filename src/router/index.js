@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 import BooksList from "../components/BooksList.vue";
 import BookForm from "../components/BookForm.vue";
-import AppAbout from "../components/AppAbout.vue"; // Asumo que crearás este simple componente
+import AppAbout from "../components/AppAbout.vue";
 import BooksCart from "../components/BooksCart.vue";
 
 const router = createRouter({

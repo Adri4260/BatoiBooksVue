@@ -10,7 +10,6 @@
 </template>
 
 <style scoped>
-/* Pega aquí los estilos de 'nav' de tu style.css original */
 nav ul {
   list-style-type: disc;
   display: block;

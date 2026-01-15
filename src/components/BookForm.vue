@@ -46,9 +46,8 @@ import { useBookStore } from '@/stores/books';
 
 const bookStore = useBookStore();
 
-// Datos reactivos del formulario
 const formData = reactive({
-  idModule: '', // Cambiado de moduleCode a idModule
+  idModule: '',
   publisher: '',
   price: 0,
   pages: 0,
@@ -57,9 +56,6 @@ const formData = reactive({
 });
 
 async function submitForm() {
-  // Creamos el objeto libro. 
-  // NOTA: json-server crea el 'id' automáticamente.
-  // Añadimos idUser: 2 hardcodeado como pide la práctica para simular que somos nosotros.
   const newBook = {
     ...formData,
     idUser: 2, 
@@ -68,7 +64,6 @@ async function submitForm() {
 
   await bookStore.addBook(newBook);
 
-  // Limpiar formulario
   formData.idModule = '';
   formData.publisher = '';
   formData.price = 0;
