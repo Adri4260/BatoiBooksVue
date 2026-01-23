@@ -10,37 +10,25 @@
       <p>{{ book.comments || "Sin comentarios" }}</p>
       <h4>{{ book.price }} €</h4>
     </div>
+
     <div class="actions">
-      <button class="btn-cart"><span class="material-icons">add_shopping_cart</span></button>
-      
-      <button class="btn-edit" @click="$router.push(`/edit-book/${book.id}`)">
-        <span class="material-icons">edit</span>
-      </button>
-      
-      <button class="btn-delete" @click="handleDelete"><span class="material-icons">delete</span></button>
+      <slot name="actions"></slot>
     </div>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue';
-import { useRouter } from 'vue-router';
 
 const props = defineProps({
   book: { type: Object, required: true }
 });
 
-const emit = defineEmits(['delete']);
-
 const soldText = computed(() => {
-  return props.book.soldDate 
-    ? `Vendido el ${new Date(props.book.soldDate).toLocaleDateString()}` 
+  return props.book.soldDate
+    ? `Vendido el ${new Date(props.book.soldDate).toLocaleDateString()}`
     : "En venta";
 });
-
-function handleDelete() {
-  emit('delete', props.book);
-}
 </script>
 
 <style scoped>
@@ -57,7 +45,9 @@ function handleDelete() {
   justify-content: space-between;
 }
 
-.card:hover { transform: translateY(-4px); }
+.card:hover {
+  transform: translateY(-4px);
+}
 
 .card img {
   width: 100%;
@@ -67,8 +57,16 @@ function handleDelete() {
   margin-bottom: 10px;
 }
 
-.card h3 { font-size: 1.1rem; margin: 10px 0 5px; }
-.card h4 { font-size: 1rem; color: #444; margin: 5px 0; }
+.card h3 {
+  font-size: 1.1rem;
+  margin: 10px 0 5px;
+}
+
+.card h4 {
+  font-size: 1rem;
+  color: #444;
+  margin: 5px 0;
+}
 
 .actions {
   display: flex;
@@ -77,7 +75,7 @@ function handleDelete() {
   margin-top: 15px;
 }
 
-.actions button {
+:deep(button) {
   background: none;
   border: none;
   cursor: pointer;
@@ -89,14 +87,36 @@ function handleDelete() {
   justify-content: center;
 }
 
-.btn-cart { color: #2e7d32; } 
-.btn-cart:hover { background-color: #e8f5e9; }
+:deep(.btn-cart) {
+  color: #2e7d32;
+}
 
-.btn-edit { color: #1976d2; } 
-.btn-edit:hover { background-color: #e3f2fd; }
+:deep(.btn-cart:hover) {
+  background-color: #e8f5e9;
+}
 
-.btn-delete { color: #c62828; } 
-.btn-delete:hover { background-color: #ffebee; }
+:deep(.btn-cart:disabled) {
+  color: #aaa;
+  cursor: not-allowed;
+}
 
-.material-icons { font-size: 24px; }
+:deep(.btn-edit) {
+  color: #1976d2;
+}
+
+:deep(.btn-edit:hover) {
+  background-color: #e3f2fd;
+}
+
+:deep(.btn-delete) {
+  color: #c62828;
+}
+
+:deep(.btn-delete:hover) {
+  background-color: #ffebee;
+}
+
+:deep(.material-icons) {
+  font-size: 24px;
+}
 </style>
