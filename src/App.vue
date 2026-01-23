@@ -9,7 +9,7 @@
     <router-view />
 
     <footer>
-      &copy; 2025 BatoiBooks Vue Edition
+      &copy; 2026 BatoiBooks Vue Adri
     </footer>
   </div>
 </template>

@@ -20,7 +20,7 @@
       <p class="credits">
         Desarrollado para la asignatura de Desarrollo Web en Entorno Cliente (DWEC).
         <br>
-        &copy; 2025 BatoiBooks Team
+        &copy; 2026 BatoiBooks Adri
       </p>
     </div>
   </div>
