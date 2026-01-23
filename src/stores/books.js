@@ -9,36 +9,64 @@ export const useBookStore = defineStore("books", () => {
   const messageStore = useMessageStore();
 
   const totalBooks = computed(() => books.value.length);
-
-  const totalPrice = computed(() => {
-    return books.value
-      .reduce((sum, book) => sum + Number(book.price), 0)
-      .toFixed(2);
-  });
+  const totalPrice = computed(() =>
+    books.value.reduce((sum, book) => sum + Number(book.price), 0).toFixed(2),
+  );
 
   async function fetchBooks() {
     try {
       const response = await api.getBooks();
-
       books.value = response.data;
     } catch (error) {
       messageStore.addMessage(
         "Error al cargar libros: " + error.message,
-        "error"
+        "error",
       );
     }
   }
 
+  async function updateBook(book) {
+    try {
+      const response = await api.updateBook(book);
+      // Actualizamos el array local
+      const index = books.value.findIndex((b) => b.id === book.id);
+      if (index !== -1) {
+        books.value[index] = response.data;
+      }
+      messageStore.addMessage("Libro actualizado correctamente", "success");
+    } catch (error) {
+      messageStore.addMessage("Error al actualizar: " + error.message, "error");
+    }
+  }
+
+  function getBookById(id) {
+    return books.value.find((b) => b.id == id);
+  }
+
   async function addBook(book) {
     try {
-      const bookPayload = { ...book, userId: 2 };
+      if (books.value.length === 0) {
+        await fetchBooks();
+      }
+
+      const ids = books.value.map((b) => Number(b.id)).filter((n) => !isNaN(n));
+      const maxId = ids.length > 0 ? Math.max(...ids) : 0;
+
+      const nextId = maxId + 1;
+
+      const bookPayload = {
+        ...book,
+        id: nextId,
+        userId: 2,
+      };
+
       const response = await api.addBook(bookPayload);
       books.value.push(response.data);
       messageStore.addMessage("Libro añadido correctamente", "success");
     } catch (error) {
       messageStore.addMessage(
         "Error al añadir libro: " + error.message,
-        "error"
+        "error",
       );
     }
   }
@@ -51,7 +79,7 @@ export const useBookStore = defineStore("books", () => {
     } catch (error) {
       messageStore.addMessage(
         "Error al borrar libro: " + error.message,
-        "error"
+        "error",
       );
     }
   }
@@ -63,6 +91,8 @@ export const useBookStore = defineStore("books", () => {
     totalPrice,
     fetchBooks,
     addBook,
+    updateBook,
+    getBookById,
     removeBook,
   };
 });

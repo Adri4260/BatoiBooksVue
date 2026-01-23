@@ -1,7 +1,6 @@
 <template>
   <div class="card">
     <img :src="book.photo ? '/' + book.photo : '/llibre.avif'" :alt="'Libro: ' + book.idModule">
-    
     <div>
       <h3>{{ book.idModule }} ({{ book.id }})</h3>
       <h4>{{ book.publisher }}</h4>
@@ -11,10 +10,13 @@
       <p>{{ book.comments || "Sin comentarios" }}</p>
       <h4>{{ book.price }} €</h4>
     </div>
-    
     <div class="actions">
       <button class="btn-cart"><span class="material-icons">add_shopping_cart</span></button>
-      <button class="btn-edit"><span class="material-icons">edit</span></button>
+      
+      <button class="btn-edit" @click="$router.push(`/edit-book/${book.id}`)">
+        <span class="material-icons">edit</span>
+      </button>
+      
       <button class="btn-delete" @click="handleDelete"><span class="material-icons">delete</span></button>
     </div>
   </div>
@@ -22,6 +24,7 @@
 
 <script setup>
 import { computed } from 'vue';
+import { useRouter } from 'vue-router';
 
 const props = defineProps({
   book: { type: Object, required: true }
@@ -54,9 +57,7 @@ function handleDelete() {
   justify-content: space-between;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-}
+.card:hover { transform: translateY(-4px); }
 
 .card img {
   width: 100%;
@@ -66,16 +67,8 @@ function handleDelete() {
   margin-bottom: 10px;
 }
 
-.card h3 {
-  font-size: 1.1rem;
-  margin: 10px 0 5px;
-}
-
-.card h4 {
-  font-size: 1rem;
-  color: #444;
-  margin: 5px 0;
-}
+.card h3 { font-size: 1.1rem; margin: 10px 0 5px; }
+.card h4 { font-size: 1rem; color: #444; margin: 5px 0; }
 
 .actions {
   display: flex;
@@ -96,16 +89,14 @@ function handleDelete() {
   justify-content: center;
 }
 
-.btn-cart { color: #2e7d32; } /* Verde */
+.btn-cart { color: #2e7d32; } 
 .btn-cart:hover { background-color: #e8f5e9; }
 
-.btn-edit { color: #1976d2; } /* Azul */
+.btn-edit { color: #1976d2; } 
 .btn-edit:hover { background-color: #e3f2fd; }
 
-.btn-delete { color: #c62828; } /* Rojo */
+.btn-delete { color: #c62828; } 
 .btn-delete:hover { background-color: #ffebee; }
 
-.material-icons {
-  font-size: 24px;
-}
+.material-icons { font-size: 24px; }
 </style>
