@@ -2,12 +2,12 @@
   <div id="form">
     <form @submit.prevent="submitForm">
       <legend>{{ isEditing ? 'Editar libro' : 'Añadir un nuevo libro' }}</legend>
-      
+
       <div v-if="isEditing">
         <label>ID:</label>
         <input :value="route.params.id" disabled type="text">
       </div>
-      
+
       <div>
         <label>Código Módulo:</label>
         <input v-model="formData.idModule" type="text" required placeholder="Ej: 0612">
@@ -34,14 +34,13 @@
         <label>Comentarios:</label>
         <input v-model="formData.comments" type="text">
       </div>
-      
+
       <div class="form-buttons">
         <button type="submit" class="btn-primary">
-            {{ isEditing ? 'Modificar' : 'Añadir' }}
+          {{ isEditing ? 'Modificar' : 'Añadir' }}
         </button>
-
         <button type="button" @click="handleReset" class="btn-secondary">
-            {{ isEditing ? 'Restaurar' : 'Limpiar' }}
+          {{ isEditing ? 'Restaurar' : 'Limpiar' }}
         </button>
       </div>
     </form>
@@ -49,7 +48,7 @@
 </template>
 
 <script setup>
-import { reactive, computed, onMounted } from 'vue';
+import { reactive, computed, onMounted, watch } from 'vue'; // Importar watch
 import { useBookStore } from '@/stores/books';
 import { useRoute, useRouter } from 'vue-router';
 import api from '@/services/api';
@@ -72,10 +71,7 @@ const formData = reactive({
 async function loadBookData() {
   if (isEditing.value) {
     const id = route.params.id;
-    // Buscamos en el store local
     let book = bookStore.getBookById(id);
-    
-    // Si no está pedimos a la API
     if (!book) {
       try {
         const response = await api.getBook(id);
@@ -86,8 +82,6 @@ async function loadBookData() {
         return;
       }
     }
-    
-    // Rellenamos el formulario
     Object.assign(formData, {
       idModule: book.idModule,
       publisher: book.publisher,
@@ -99,22 +93,30 @@ async function loadBookData() {
   }
 }
 
-// Al montar el componente, intentamos cargar datos
 onMounted(() => {
   loadBookData();
 });
 
+watch(
+  () => route.path,
+  (newPath) => {
+    if (newPath === '/add-book') {
+      handleReset();
+    } else if (route.params.id) {
+      loadBookData();
+    }
+  }
+);
+
 async function submitForm() {
   if (isEditing.value) {
-    // MODIFICAR
     const updatedBook = {
-        id: route.params.id, // El ID viene en URL
-        ...formData,
-        idUser: 2 // Mantenemos usuario fijo
+      id: route.params.id,
+      ...formData,
+      idUser: 2
     };
     await bookStore.updateBook(updatedBook);
   } else {
-    // AÑADIR
     const newBook = {
       ...formData,
       idUser: 2,
@@ -122,17 +124,13 @@ async function submitForm() {
     };
     await bookStore.addBook(newBook);
   }
-  
-  // volvemos a la lista
   router.push('/');
 }
 
 function handleReset() {
   if (isEditing.value) {
-    // Si editamos, restauramos los datos originales del libro
     loadBookData();
   } else {
-    // Si añadimos, limpiamos todo
     formData.idModule = '';
     formData.publisher = '';
     formData.price = 0;
@@ -144,61 +142,61 @@ function handleReset() {
 </script>
 
 <style scoped>
-  #form {
-    margin: 20px auto;
-    max-width: 500px;
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background: #f9f9f9;
-    text-align: left;
-  }
+#form {
+  margin: 20px auto;
+  max-width: 500px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f9f9f9;
+  text-align: left;
+}
 
-  form div {
-    margin-bottom: 15px;
-  }
+form div {
+  margin-bottom: 15px;
+}
 
-  label {
-    display: inline-block;
-    width: 100px;
-    font-weight: bold;
-  }
+label {
+  display: inline-block;
+  width: 100px;
+  font-weight: bold;
+}
 
-  input[type="text"],
-  input[type="number"] {
-    padding: 5px;
-    width: 60%;
-  }
+input[type="text"],
+input[type="number"] {
+  padding: 5px;
+  width: 60%;
+}
 
-  .form-buttons {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-  }
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
 
-  .btn-primary {
-    background-color: #22333B;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    cursor: pointer;
-    flex: 1;
-  }
+.btn-primary {
+  background-color: #22333B;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  flex: 1;
+}
 
-  .btn-primary:hover {
-    background-color: #3a5360;
-  }
+.btn-primary:hover {
+  background-color: #3a5360;
+}
 
-  .btn-secondary {
-    background-color: #bbb;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    cursor: pointer;
-    flex: 1;
-  }
+.btn-secondary {
+  background-color: #bbb;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  flex: 1;
+}
 
-  .btn-secondary:hover {
-    background-color: #999;
-  }
+.btn-secondary:hover {
+  background-color: #999;
+}
 </style>

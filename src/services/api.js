@@ -27,9 +27,6 @@ export default {
   getModules() {
     return apiClient.get("/modules");
   },
-  getUsers() {
-    return apiClient.get("/users");
-  },
 
   processCheckout(cart) {
     return new Promise((resolve, reject) => {

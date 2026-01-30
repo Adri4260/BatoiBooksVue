@@ -2,7 +2,7 @@
   <div class="card">
     <img :src="book.photo ? '/' + book.photo : '/llibre.avif'" :alt="'Libro: ' + book.idModule">
     <div>
-      <h3>{{ book.idModule }} ({{ book.id }})</h3>
+      <h3>{{ moduleLabel }} ({{ book.id }})</h3>
       <h4>{{ book.publisher }}</h4>
       <p>{{ book.pages }} páginas</p>
       <p>Estado: {{ book.status }}</p>
@@ -19,9 +19,16 @@
 
 <script setup>
 import { computed } from 'vue';
+import { useBookStore } from '@/stores/books';
 
 const props = defineProps({
   book: { type: Object, required: true }
+});
+
+const bookStore = useBookStore();
+
+const moduleLabel = computed(() => {
+  return bookStore.getModuleLabel(props.book.idModule);
 });
 
 const soldText = computed(() => {

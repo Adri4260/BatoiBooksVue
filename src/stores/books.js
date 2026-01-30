@@ -5,8 +5,9 @@ import { useMessageStore } from "./messages";
 
 export const useBookStore = defineStore("books", () => {
   const books = ref([]);
-  const messageStore = useMessageStore();
+  const modules = ref([]);
 
+  const messageStore = useMessageStore();
   const cart = ref(JSON.parse(localStorage.getItem("cart")) || []);
 
   const totalBooks = computed(() => books.value.length);
@@ -19,6 +20,13 @@ export const useBookStore = defineStore("books", () => {
     cart.value.reduce((sum, item) => sum + Number(item.price), 0).toFixed(2),
   );
 
+  const getModuleLabel = computed(() => {
+    return (code) => {
+      const mod = modules.value.find((m) => m.code === code);
+      return mod ? mod.cliteral : code;
+    };
+  });
+
   async function fetchBooks() {
     try {
       const response = await api.getBooks();
@@ -28,6 +36,20 @@ export const useBookStore = defineStore("books", () => {
         "Error al cargar libros: " + error.message,
         "error",
       );
+    }
+  }
+
+  async function fetchModules() {
+    if (modules.value.length === 0) {
+      try {
+        const response = await api.getModules();
+        modules.value = response.data;
+      } catch (error) {
+        messageStore.addMessage(
+          "Error al cargar módulos: " + error.message,
+          "error",
+        );
+      }
     }
   }
 
@@ -129,12 +151,15 @@ export const useBookStore = defineStore("books", () => {
 
   return {
     books,
+    modules,
     cart,
     totalBooks,
     totalPrice,
     cartTotalItems,
     cartTotalPrice,
+    getModuleLabel,
     fetchBooks,
+    fetchModules,
     addBook,
     updateBook,
     removeBook,
