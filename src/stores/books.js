@@ -77,11 +77,12 @@ export const useBookStore = defineStore("books", () => {
       }
       const ids = books.value.map((b) => Number(b.id)).filter((n) => !isNaN(n));
       const maxId = ids.length > 0 ? Math.max(...ids) : 0;
+
       const nextId = maxId + 1;
 
       const bookPayload = {
         ...book,
-        id: nextId,
+        id: String(nextId),
         userId: 2,
       };
 

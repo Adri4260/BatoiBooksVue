@@ -2128,15 +2128,14 @@
   "books": [
     {
       "id": "1",
-      "idUser": 2,
       "idModule": "0612",
-      "publisher": "Apunts",
+      "publisher": "Apunteeess",
       "price": 12,
       "pages": 25,
       "status": "good",
       "photo": "9788448632663.jpeg",
       "comments": "",
-      "soldDate": "2023-02-01"
+      "idUser": 2
     },
     {
       "idUser": 3,
@@ -2175,28 +2174,15 @@
       "id": "8"
     },
     {
-      "idUser": 5,
-      "idModule": "0380",
-      "publisher": "Apunts",
+      "id": "10",
+      "idModule": "0378",
+      "publisher": "Apuntseeeeeee",
       "price": 5,
       "pages": 57,
       "status": "good",
       "photo": "9788448635015.jpeg",
       "comments": "",
-      "soldDate": "",
-      "id": "10"
-    },
-    {
-      "id": 11,
-      "idModule": "0380",
-      "publisher": "si",
-      "price": 1,
-      "pages": 1,
-      "status": "good",
-      "comments": "eee",
-      "idUser": 2,
-      "soldDate": "",
-      "userId": 2
+      "idUser": 2
     }
   ]
 }
